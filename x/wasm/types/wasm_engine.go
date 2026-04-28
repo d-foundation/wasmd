@@ -4,7 +4,7 @@ import (
 	wasmvm "github.com/CosmWasm/wasmvm/v3"
 	wasmvmtypes "github.com/CosmWasm/wasmvm/v3/types"
 
-	storetypes "cosmossdk.io/store/types"
+	storetypes "github.com/cosmos/cosmos-sdk/store/v2/types"
 )
 
 // DefaultMaxQueryStackSize maximum size of the stack of recursive queries a contract can make
@@ -119,7 +119,7 @@ type WasmEngine interface {
 	//
 	// MigrateMsg has some data on how to perform the migration.
 	//
-	// MigrateWithInfo takes one more argument - `migateInfo`. It consist of an additional data
+	// MigrateWithInfo takes one more argument - `migrateInfo`. It consist of an additional data
 	// related to the on-chain current contract's state version.
 	MigrateWithInfo(
 		checksum wasmvm.Checksum,
@@ -356,6 +356,8 @@ type WasmEngine interface {
 	// the implementor's choice.
 	// Unpin is idempotent.
 	Unpin(checksum wasmvm.Checksum) error
+
+	SyncPinnedCodes(checksums []wasmvm.Checksum) error
 
 	// GetMetrics some internal metrics for monitoring purposes.
 	GetMetrics() (*wasmvmtypes.Metrics, error)
